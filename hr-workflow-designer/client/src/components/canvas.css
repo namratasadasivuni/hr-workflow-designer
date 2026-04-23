@@ -1,0 +1,228 @@
+/**
+ * Workflow Canvas Styles
+ */
+
+.workflow-canvas-container {
+  display: flex;
+  height: 100%;
+  gap: 0;
+  background: var(--background);
+}
+
+.canvas-sidebar {
+  width: 200px;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.canvas-sidebar h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.node-palette {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--secondary);
+  cursor: grab;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--foreground);
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.palette-item:hover {
+  background: var(--accent);
+  border-color: var(--primary);
+  cursor: grab;
+}
+
+.palette-item:active {
+  cursor: grabbing;
+}
+
+/* Node type specific colors */
+.palette-start {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+.palette-start:hover {
+  background: rgba(16, 185, 129, 0.2);
+}
+
+.palette-task {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.palette-task:hover {
+  background: rgba(59, 130, 246, 0.2);
+}
+
+.palette-approval {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+}
+
+.palette-approval:hover {
+  background: rgba(245, 158, 11, 0.2);
+}
+
+.palette-automated {
+  border-color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.1);
+  color: #8b5cf6;
+}
+
+.palette-automated:hover {
+  background: rgba(139, 92, 246, 0.2);
+}
+
+.palette-end {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.palette-end:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.canvas-main {
+  flex: 1;
+  position: relative;
+  background: var(--background);
+}
+
+/* React Flow customizations */
+.react-flow__pane {
+  background: var(--background);
+}
+
+.react-flow__minimap {
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.react-flow__controls {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.react-flow__controls button {
+  background: var(--background);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.react-flow__controls button:hover {
+  background: var(--secondary);
+  border-color: var(--primary);
+}
+
+.react-flow__controls button:active {
+  background: var(--accent);
+}
+
+/* Edge styles */
+.react-flow__edge-path {
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--primary);
+  stroke-width: 3;
+}
+
+.react-flow__edge-label-bg {
+  fill: var(--card);
+  stroke: var(--border);
+}
+
+.react-flow__edge-label {
+  color: var(--foreground);
+}
+
+/* Attribution label */
+.react-flow__attribution {
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .canvas-sidebar {
+    width: 160px;
+    padding: 12px;
+  }
+
+  .palette-item {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .canvas-sidebar h3 {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .workflow-canvas-container {
+    flex-direction: column;
+  }
+
+  .canvas-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    max-height: 120px;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 8px;
+  }
+
+  .canvas-sidebar h3 {
+    display: none;
+  }
+
+  .node-palette {
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  .palette-item {
+    flex-shrink: 0;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+}

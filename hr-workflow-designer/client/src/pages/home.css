@@ -1,0 +1,276 @@
+/**
+ * Home Page Styles
+ */
+
+.workflow-designer {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Header */
+.designer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.header-left {
+  flex: 1;
+}
+
+.designer-header h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.header-subtitle {
+  margin: 4px 0 0 0;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Main Content */
+.designer-main {
+  display: flex;
+  flex: 1;
+  gap: 0;
+  overflow: hidden;
+}
+
+.canvas-area {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  background: var(--background);
+}
+
+/* Right Panel */
+.designer-panel {
+  width: 320px;
+  background: var(--card);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--secondary);
+}
+
+.panel-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+/* Info Panel */
+.designer-info {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 12px 24px;
+  background: var(--secondary);
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.info-stats {
+  display: flex;
+  gap: 24px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-label {
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+.stat-value {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* Export/Import Dialog */
+.export-dialog-content,
+.import-dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.export-dialog-content p,
+.import-dialog-content p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--foreground);
+}
+
+.import-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.import-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary) / 10%;
+}
+
+.import-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .designer-panel {
+    width: 280px;
+  }
+
+  .panel-content {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .designer-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .designer-main {
+    flex-direction: column;
+  }
+
+  .designer-panel {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    max-height: 200px;
+  }
+
+  .panel-content {
+    max-height: 150px;
+    padding: 12px;
+  }
+
+  .designer-info {
+    padding: 8px 16px;
+    gap: 16px;
+  }
+
+  .info-stats {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .designer-header h1 {
+    font-size: 18px;
+  }
+
+  .header-subtitle {
+    display: none;
+  }
+
+  .header-actions {
+    width: 100%;
+  }
+
+  .designer-info {
+    padding: 8px 12px;
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  .info-stats {
+    gap: 12px;
+  }
+
+  .stat-item {
+    gap: 4px;
+  }
+}
+
+/* Scrollbar styling */
+.panel-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.panel-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.panel-content::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+.panel-content::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+.import-textarea::-webkit-scrollbar {
+  width: 6px;
+}
+
+.import-textarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.import-textarea::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+.import-textarea::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
