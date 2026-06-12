@@ -1,312 +1,153 @@
 HR Workflow Designer
-A functional prototype for an HR Workflow Designer module built with React, React Flow, and TypeScript. This application allows HR administrators to visually design, configure, and test internal workflows such as onboarding, leave approval, and document verification.
 
-Overview
-The HR Workflow Designer is a full-featured workflow visual editor that demonstrates:
+HR Workflow Designer is a web-based application that enables HR teams to visually design, configure, validate, and simulate business workflows through an intuitive drag-and-drop interface. Built with React, React Flow, and TypeScript, the project demonstrates modern frontend development practices, scalable architecture, and interactive workflow management.
 
-Deep React knowledge: Custom hooks, context API, component composition
-React Flow mastery: Custom nodes, edge management, canvas interactions
-Scalable architecture: Modular components, type-safe workflows, extensible forms
-Mock API integration: Simulated backend for workflow validation and execution
-Comprehensive testing: Built-in workflow simulation and validation engine
-Architecture
+The application allows administrators to create HR processes such as employee onboarding, leave approval, document verification, and automated system actions without writing complex logic.
+
+Features
+Visual drag-and-drop workflow builder
+Interactive workflow canvas with node connections
+Start, Task, Approval, Automated Step, and End node types
+Dynamic node configuration forms
+Workflow validation before execution
+Step-by-step workflow simulation
+Export workflows as JSON
+Import existing workflows from JSON
+Modular and scalable architecture
+Type-safe development using TypeScript
+Mock API integration for workflow execution and validation
+Technology Stack
+React
+TypeScript
+React Flow
+Vite
+Tailwind CSS
+shadcn/ui
+Lucide React
+Sonner
 Project Structure
 client/
+│
 ├── src/
 │   ├── components/
 │   │   ├── nodes/
-│   │   │   ├── CustomNodes.tsx      # React Flow node components
-│   │   │   └── nodes.css            # Node styling
 │   │   ├── forms/
-│   │   │   ├── NodeForms.tsx        # Node configuration forms
-│   │   │   └── forms.css            # Form styling
-│   │   ├── WorkflowCanvas.tsx       # Main React Flow canvas
-│   │   ├── canvas.css               # Canvas styling
-│   │   ├── SimulationPanel.tsx      # Workflow simulation UI
-│   │   └── simulation.css           # Simulation styling
+│   │   ├── WorkflowCanvas.tsx
+│   │   └── SimulationPanel.tsx
+│   │
 │   ├── contexts/
-│   │   └── WorkflowContext.tsx      # Global workflow state management
-│   ├── types/
-│   │   └── workflow.ts              # TypeScript type definitions
+│   │   └── WorkflowContext.tsx
+│   │
 │   ├── lib/
-│   │   └── mockApi.ts               # Mock API layer
+│   │   └── mockApi.ts
+│   │
 │   ├── pages/
-│   │   ├── Home.tsx                 # Main page
-│   │   └── home.css                 # Home page styling
-│   ├── App.tsx                      # Application root
-│   ├── main.tsx                     # Entry point
-│   └── index.css                    # Global styles
+│   ├── types/
+│   ├── App.tsx
+│   └── main.tsx
+│
 ├── public/
-│   └── favicon.ico
 └── index.html
-Key Components
-1. WorkflowContext (contexts/WorkflowContext.tsx)
-Centralized state management for workflow operations:
+Installation
 
-Node CRUD operations
-Edge management
-Node selection tracking
-Workflow-wide operations (clear, export, import)
-2. Custom Nodes (components/nodes/CustomNodes.tsx)
-Five node types for different workflow steps:
+Clone the repository:
 
-Start Node: Workflow entry point with optional metadata
-Task Node: Human task with assignee, due date, and custom fields
-Approval Node: Manager/HR approval step with auto-approve threshold
-Automated Step Node: System-triggered actions (email, document generation, etc.)
-End Node: Workflow completion with optional summary
-3. Node Forms (components/forms/NodeForms.tsx)
-Dynamic configuration forms for each node type:
+git clone https://github.com/your-username/hr-workflow-designer.git
 
-Type-safe form handling with controlled components
-Dynamic field management (metadata, custom fields)
-Action parameter configuration for automated steps
-Validation and error handling
-4. WorkflowCanvas (components/WorkflowCanvas.tsx)
-React Flow integration with:
+Navigate to the project directory:
 
-Drag-and-drop node palette
-Canvas interactions (pan, zoom, minimap)
-Real-time node/edge synchronization
-Custom node rendering
-5. SimulationPanel (components/SimulationPanel.tsx)
-Workflow testing and validation:
+cd hr-workflow-designer
 
-Workflow structure validation
-Step-by-step execution simulation
-Execution timeline visualization
-Error reporting
-6. Mock API (lib/mockApi.ts)
-Backend simulation layer:
+Install dependencies:
 
-Workflow validation (cycles, disconnected nodes, required nodes)
-Workflow execution simulation
-Available automation actions
-Export/import functionality
-Features Implemented
-Core Functionality
-✅ Workflow Canvas
-
-Drag-and-drop node creation from sidebar palette
-Visual connection between nodes with edges
-Node selection and editing
-Node and edge deletion
-Auto-validation of basic constraints
-✅ Node Configuration Forms
-
-Start Node: Title and metadata key-value pairs
-Task Node: Title, description, assignee, due date, custom fields
-Approval Node: Title, approver role (Manager, HRBP, Director, CFO, CEO), auto-approve threshold
-Automated Step Node: Title, action selection, dynamic parameters
-End Node: Title, end message, summary flag toggle
-✅ Mock API Integration
-
-GET /automations: Returns available automation actions
-POST /simulate: Executes workflow simulation
-Workflow validation with detailed error messages
-Cycle detection and disconnected node detection
-✅ Workflow Simulation
-
-Validates workflow structure before execution
-Simulates step-by-step workflow execution
-Displays execution timeline with timestamps
-Reports validation errors and execution issues
-✅ Export/Import
-
-Export workflow as JSON
-Import workflow from JSON
-Preserves all node and edge data
-Design Decisions
-State Management
-Decision: Use React Context API instead of Redux/Zustand Rationale:
-
-Simpler for this scope without complex async operations
-Reduces bundle size and dependencies
-Easier to understand and maintain
-Sufficient for workflow state management
-Type Safety
-Decision: Comprehensive TypeScript types for all workflow entities Rationale:
-
-Prevents runtime errors in form handling
-Enables IDE autocomplete and refactoring
-Documents expected data structures
-Scales well as new node types are added
-Mock API
-Decision: Synchronous mock API with simulated delays Rationale:
-
-No backend dependency for prototype
-Demonstrates API integration patterns
-Easy to replace with real API later
-Includes realistic validation logic
-Form Architecture
-Decision: Separate form components per node type with dynamic fields Rationale:
-
-Each node type has unique requirements
-Easy to extend with new node types
-Controlled components for React best practices
-Reusable field components (metadata, custom fields)
-How to Run
-Development
-# Install dependencies
 pnpm install
 
-# Start development server
+Start the development server:
+
 pnpm dev
 
-# Open browser to http://localhost:3000
-Build for Production
-# Build the application
+The application will run locally at:
+
+http://localhost:3000
+Building for Production
+
+Create a production build:
+
 pnpm build
 
-# Preview production build
+Preview the production build:
+
 pnpm preview
-Usage Guide
-Creating a Workflow
-Add Nodes: Drag node types from the left sidebar onto the canvas
-Connect Nodes: Click and drag from one node's output handle to another node's input handle
-Configure Nodes: Click a node to select it and edit its properties in the right panel
-Test Workflow: Click "Simulate" to validate and execute the workflow
-Node Configuration
+Usage
+Drag workflow nodes from the sidebar onto the canvas.
+Connect nodes to create a workflow sequence.
+Configure each node using the settings panel.
+Validate and simulate the workflow execution.
+Export the completed workflow as JSON or import an existing workflow.
+Node Types
 Start Node
-Set the workflow entry point title
-Add optional metadata key-value pairs for workflow context
+Defines the beginning of the workflow
+Supports metadata configuration
 Task Node
-Enter task title (required)
-Add description for task details
-Specify assignee (email or name)
-Set due date
-Add custom fields as needed
+Task title and description
+Assignee information
+Due date
+Custom fields
 Approval Node
-Set approval step title
-Select approver role from predefined list
-Configure auto-approve threshold (if applicable)
+Approval title
+Approver role selection
+Auto-approval threshold
 Automated Step Node
-Set step title
-Select an automation action from available options
-Configure action-specific parameters
+System-generated actions
+Configurable parameters
+Automation integration
 End Node
-Set completion message
-Toggle summary flag to include workflow summary in completion
-Workflow Simulation
-Click the Simulate button in the header
-The system validates the workflow:
-Checks for required Start and End nodes
-Detects cycles and disconnected nodes
-Validates node connections
-If valid, executes the workflow and displays:
-Execution timeline with node execution order
-Step status (completed, pending, failed)
-Execution time
-Any errors or warnings
-Export/Import
-Export:
+Workflow completion
+Summary generation
+Completion message
+Workflow Validation
 
-Click the menu (⋯) button
-Select "Export Workflow"
-Download the JSON file
-Import:
+The simulation engine validates workflows by checking:
 
-Click the menu (⋯) button
-Select "Import Workflow"
-Paste JSON and click Import
-Extensibility
-Adding a New Node Type
-Define Type in types/workflow.ts:
-export interface CustomNodeData extends BaseNodeData {
-  title: string;
-  customField: string;
-}
-Create Node Component in components/nodes/CustomNodes.tsx:
-export function CustomNode({ data, id, selected }: CustomNodeProps) {
-  const { selectNode } = useWorkflow();
-  return (
-    <div className={`node custom-node ${selected ? 'selected' : ''}`}>
-      {/* Node UI */}
-    </div>
-  );
-}
-Add to Node Types Map:
-export const nodeTypes = {
-  // ... existing types
-  custom: CustomNode
-};
-Create Form Component in components/forms/NodeForms.tsx:
-export function CustomNodeForm({ node }: NodeFormProps) {
-  const { updateNode } = useWorkflow();
-  return (
-    <div className="node-form">
-      {/* Form fields */}
-    </div>
-  );
-}
-Update NodeFormPanel selector to include the new form
-Adding New Automation Actions
-Edit mockApi.ts and add to MOCK_AUTOMATIONS:
+Presence of Start node
+Presence of End node
+Invalid connections
+Circular dependencies
+Disconnected nodes
+Workflow integrity
+Export and Import
 
-{
-  id: 'custom_action',
-  label: 'Custom Action',
-  params: ['param1', 'param2']
-}
-Technologies Used
-React 19: Modern React with hooks and context
-React Flow 11: Visual workflow canvas
-TypeScript: Type-safe development
-Tailwind CSS 4: Utility-first styling
-shadcn/ui: Accessible UI components
-Lucide React: Icon library
-Sonner: Toast notifications
-Vite: Fast build tool and dev server
-Performance Considerations
-Memoization: Custom hooks use useCallback to prevent unnecessary re-renders
-Lazy Loading: Node forms only render when selected
-Canvas Optimization: React Flow handles efficient rendering of large workflows
-Mock API: Simulated delays demonstrate realistic async patterns
-What Would Be Added With More Time
-Undo/Redo: Full workflow editing history with keyboard shortcuts
-Node Templates: Predefined workflow templates for common HR processes
-Auto-Layout: Automatic node positioning algorithm
-Workflow Validation: Visual error indicators on nodes
-Node Version History: Track changes to individual nodes
-Conditional Branching: If/else logic for workflow paths
-Parallel Execution: Support for parallel task execution
-Workflow Scheduling: Schedule workflow execution at specific times
-Audit Trail: Log all workflow changes and executions
-Collaboration: Real-time multi-user editing with WebSockets
-Advanced Simulation: Variable inputs for testing different scenarios
-Workflow Analytics: Execution statistics and performance metrics
-Testing
-The application includes built-in validation and simulation:
+The application supports workflow portability through JSON.
 
-Workflow Validation: Checks for structural issues before execution
-Simulation: Step-by-step execution preview
-Error Reporting: Detailed error messages for debugging
-To test:
-
-Create a workflow with various node types
-Click "Simulate" to validate and execute
-Review the execution timeline and any errors
-Browser Support
-Chrome/Chromium (latest)
-Firefox (latest)
-Safari (latest)
-Edge (latest)
-Code Quality
-TypeScript: Full type safety across the application
-Component Composition: Reusable, modular components
-Separation of Concerns: Clear separation between UI, state, and logic
-Accessibility: Semantic HTML and ARIA labels where appropriate
-Responsive Design: Mobile-friendly interface
+Export complete workflows
+Import saved workflows
+Preserve node configuration and connections
+Key Highlights
+Interactive workflow visualization
+Real-time workflow editing
+Scalable component architecture
+Centralized state management
+Type-safe implementation
+Mock backend integration
+Workflow execution simulation
+Easy extensibility for future enhancements
 Future Enhancements
-Backend API integration for persistence
-User authentication and authorization
-Workflow versioning and deployment
-Advanced workflow features (loops, conditions, variables)
-Performance monitoring and analytics
-Workflow marketplace for sharing templates
-Mobile app for workflow management
+Undo and Redo support
+Conditional branching
+Parallel execution
+Workflow scheduling
+Workflow templates
+Auto-layout algorithm
+User authentication
+Database persistence
+Workflow versioning
+Audit logs
+Real-time collaboration
+Analytics dashboard
 License
-MIT
 
-Support
-For issues or questions, please refer to the project documentation or contact the development team.
+This project is licensed under the MIT License.
+
+Author
+
+Developed as a modern React and TypeScript project demonstrating workflow automation, visual process design, and scalable frontend architecture suitable for enterprise HR management systems.
